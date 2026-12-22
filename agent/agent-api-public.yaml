@@ -700,7 +700,7 @@ paths:
         were built from: for the next page, pass skip + total as skip.
 
         Requires the **Premium APIs** entitlement for the requesting tenant.
-      operationId: v4SemanticConversationBlocksSearchMarkdownPost
+      operationId: v4MessageSearchSemanticContextMarkdownPost
       parameters:
         - name: skip
           in: query
