@@ -551,6 +551,77 @@ paths:
           description: 'Server error, see response body for further details.'
           schema:
             $ref: '#/definitions/V2Error'
+  '/v4/message/search/semantic/context/markdown':
+    post:
+      summary: Semantic search for messages, returning conversation blocks in Markdown format
+      description: |
+          Runs the same search as /v4/message/search/semantic/context and returns its conversation blocks as a
+          Markdown document instead of JSON.
+
+          Each conversation block belongs to a single stream and is rendered with the stream details (name,
+          description, stream ID, type and properties), its participants (the authors of its messages) and its
+          messages in chronological order, the matching messages being marked as such. Blocks are ordered by their
+          most relevant matching message. The document header gives the total number of search results the blocks
+          were built from: for the next page, pass skip + total as skip.
+
+          Requires the **Premium APIs** entitlement for the requesting tenant.
+      operationId: v4MessageSearchSemanticContextMarkdownPost
+      consumes:
+        - application/json
+      produces:
+        - text/markdown
+        - application/json
+      parameters:
+        - name: query
+          description: The semantic search query.
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/SemanticSearchQuery'
+        - name: skip
+          description: |
+            No. of search results to skip.
+          in: query
+          type: integer
+        - name: limit
+          description: |
+            Max no. of search results to build the blocks from. If no value is provided, 25 is the default.
+          in: query
+          type: integer
+          required: false
+        - name: sessionToken
+          description: Session authentication token.
+          in: header
+          required: true
+          type: string
+        - name: keyManagerToken
+          description: Key Manager authentication token.
+          in: header
+          required: false
+          type: string
+      tags:
+        - Messages
+      responses:
+        '200':
+          description: Conversation blocks formatted in Markdown
+          schema:
+            type: string
+        '400':
+          description: 'Client error, see response body for further details.'
+          schema:
+            $ref: '#/definitions/V2Error'
+        '401':
+          description: 'Unauthorized: Session tokens invalid.'
+          schema:
+            $ref: '#/definitions/V2Error'
+        '403':
+          description: 'Forbidden: Caller lacks necessary entitlement.'
+          schema:
+            $ref: '#/definitions/V2Error'
+        '500':
+          description: 'Server error, see response body for further details.'
+          schema:
+            $ref: '#/definitions/V2Error'
   '/v1/stream/{sid}/attachment':
     get:
       summary: Download an attachment.
